@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Uploaded and generated project data
+data/uploads/*
+data/processed/*
+!data/uploads/.gitkeep
+!data/processed/.gitkeep
+!data/processed/chunking_experiment.json
+!data/processed/chunking_experiment.csv
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Coverage and logs
+htmlcov/
+.coverage
+coverage.xml
+*.log
