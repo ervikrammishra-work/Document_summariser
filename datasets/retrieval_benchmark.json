@@ -1,0 +1,74 @@
+{
+  "annotation_status": "preliminary_unverified_ai_generated",
+  "manual_review_required": true,
+  "documents": [
+    {
+      "document_id": "doc-ingestion",
+      "document_name": "document_ingestion.txt",
+      "topic": "Document ingestion and extraction",
+      "substantial_document": true
+    },
+    {
+      "document_id": "doc-embeddings",
+      "document_name": "embedding_system.txt",
+      "topic": "Embeddings and vector storage",
+      "substantial_document": true
+    },
+    {
+      "document_id": "doc-retrieval",
+      "document_name": "retrieval_evaluation.txt",
+      "topic": "Semantic retrieval and evaluation",
+      "substantial_document": true
+    }
+  ],
+  "chunks": [
+    {"chunk_id":"ing-1","document_id":"doc-ingestion","document_name":"document_ingestion.txt","text":"Document ingestion starts by validating file existence, extension, size, and whether extractable content exists. Unsupported formats are rejected with a clear validation error.","page_number":1},
+    {"chunk_id":"ing-2","document_id":"doc-ingestion","document_name":"document_ingestion.txt","text":"PyMuPDF extracts PDF text page by page. Each extracted page preserves its one-based page number, and a scanned page can remain without text.","page_number":2},
+    {"chunk_id":"ing-3","document_id":"doc-ingestion","document_name":"document_ingestion.txt","text":"python-docx processes Word documents in paragraph order. The loader deliberately does not invent a page number for DOCX content.","page_number":3},
+    {"chunk_id":"ing-4","document_id":"doc-ingestion","document_name":"document_ingestion.txt","text":"The SHA-256 hash of the original uploaded file identifies duplicates. Duplicate detection occurs before extraction and persistent processed JSON storage.","page_number":4},
+    {"chunk_id":"ing-5","document_id":"doc-ingestion","document_name":"document_ingestion.txt","text":"Text cleaning removes control characters and repeated whitespace while preserving paragraph boundaries, punctuation, numbers, technical terms, and headings.","page_number":5},
+    {"chunk_id":"emb-1","document_id":"doc-embeddings","document_name":"embedding_system.txt","text":"all-MiniLM-L6-v2 is a local Sentence Transformer model that maps text to normalized 384-dimensional vectors for cosine semantic similarity.","page_number":null},
+    {"chunk_id":"emb-2","document_id":"doc-embeddings","document_name":"embedding_system.txt","text":"The Sentence Transformers configuration defines a 256-token effective maximum sequence length. This differs from the underlying BERT architecture's 512 positional embeddings.","page_number":null},
+    {"chunk_id":"emb-3","document_id":"doc-embeddings","document_name":"embedding_system.txt","text":"The MiniLM tokenizer uses BERT WordPiece segmentation and counts special tokens. A single sequence uses CLS and SEP tokens, for two special tokens in total.","page_number":null},
+    {"chunk_id":"emb-4","document_id":"doc-embeddings","document_name":"embedding_system.txt","text":"The initial embedding configuration uses 220 content WordPiece tokens and 40 overlap tokens. It is intentionally below the 256-token model limit.","page_number":null},
+    {"chunk_id":"emb-5","document_id":"doc-embeddings","document_name":"embedding_system.txt","text":"A persistent local Qdrant collection stores 384-dimensional cosine vectors and payloads containing document ID, document name, page number, and chunk text.","page_number":null},
+    {"chunk_id":"ret-1","document_id":"doc-retrieval","document_name":"retrieval_evaluation.txt","text":"Semantic retrieval encodes a query with the same embedding model used for document chunks, normalizes both vectors, and returns cosine-similar chunks.","page_number":null},
+    {"chunk_id":"ret-2","document_id":"doc-retrieval","document_name":"retrieval_evaluation.txt","text":"Document filtering is a separate retrieval mode that restricts matching points with a document_id payload condition before vector ranking.","page_number":null},
+    {"chunk_id":"ret-3","document_id":"doc-retrieval","document_name":"retrieval_evaluation.txt","text":"Precision at K is the fraction of the first K retrieved chunks that are relevant. Recall at K is the fraction of all relevant evidence retrieved by K.","page_number":null},
+    {"chunk_id":"ret-4","document_id":"doc-retrieval","document_name":"retrieval_evaluation.txt","text":"Hit rate at K is one when at least one relevant chunk appears in the first K results and zero otherwise. MRR rewards the rank of the first relevant result.","page_number":null},
+    {"chunk_id":"ret-5","document_id":"doc-retrieval","document_name":"retrieval_evaluation.txt","text":"Document-filtered retrieval is not directly comparable with all-document retrieval because filtering changes the candidate set before ranking.","page_number":null},
+    {"chunk_id":"ret-6","document_id":"doc-retrieval","document_name":"retrieval_evaluation.txt","text":"Preliminary benchmark metrics must be manually reviewed. A small dataset can produce perfect scores even when the system has not demonstrated general retrieval quality.","page_number":null}
+  ],
+  "queries": [
+    {"question_id":"DF-01","category":"direct_factual","query":"Which library extracts PDF text page by page?","relevant_chunk_ids":["ing-2"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"DF-02","category":"direct_factual","query":"Which library preserves Word paragraph order?","relevant_chunk_ids":["ing-3"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"DF-03","category":"direct_factual","query":"What hash identifies duplicate uploaded files?","relevant_chunk_ids":["ing-4"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"DF-04","category":"direct_factual","query":"What is the embedding dimension of all-MiniLM-L6-v2?","relevant_chunk_ids":["emb-1"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"DF-05","category":"direct_factual","query":"What effective sequence limit is configured by Sentence Transformers?","relevant_chunk_ids":["emb-2"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"DF-06","category":"direct_factual","query":"Which vector database is used locally?","relevant_chunk_ids":["emb-5"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"DF-07","category":"direct_factual","query":"How are semantic query vectors compared with chunk vectors?","relevant_chunk_ids":["ret-1"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"},
+    {"question_id":"DF-08","category":"direct_factual","query":"What field restricts retrieval to one document?","relevant_chunk_ids":["ret-2"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-01","category":"paraphrased","query":"How does the system check whether an uploaded file has already been processed?","relevant_chunk_ids":["ing-4"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-02","category":"paraphrased","query":"Why can a PDF loader produce no text even when the file opens?","relevant_chunk_ids":["ing-2"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-03","category":"paraphrased","query":"What remains untouched when document text is cleaned?","relevant_chunk_ids":["ing-5"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-04","category":"paraphrased","query":"How does Word text extraction retain source structure?","relevant_chunk_ids":["ing-3"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-05","category":"paraphrased","query":"How many values does the local embedding model place in each vector?","relevant_chunk_ids":["emb-1"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-06","category":"paraphrased","query":"Why is 256 not the same as the BERT positional embedding capacity?","relevant_chunk_ids":["emb-2"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-07","category":"paraphrased","query":"What prevents embedding chunks from reaching the model limit?","relevant_chunk_ids":["emb-4"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"PQ-08","category":"paraphrased","query":"What does a vector-store payload carry besides its vector?","relevant_chunk_ids":["emb-5"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"TT-01","category":"technical_terminology","query":"Explain WordPiece special-token accounting for a MiniLM sequence.","relevant_chunk_ids":["emb-3"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"TT-02","category":"technical_terminology","query":"What does cosine similarity measure between normalized embeddings?","relevant_chunk_ids":["ret-1"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"},
+    {"question_id":"TT-03","category":"technical_terminology","query":"What is the meaning of Precision@K for a retrieved evidence set?","relevant_chunk_ids":["ret-3"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"},
+    {"question_id":"TT-04","category":"technical_terminology","query":"How does Recall@K differ from Hit Rate@K?","relevant_chunk_ids":["ret-3","ret-4"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"},
+    {"question_id":"TT-05","category":"technical_terminology","query":"What information does Mean Reciprocal Rank reward?","relevant_chunk_ids":["ret-4"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"},
+    {"question_id":"NU-01","category":"numerical","query":"How many embedding dimensions does MiniLM produce?","relevant_chunk_ids":["emb-1"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"NU-02","category":"numerical","query":"How many content and overlap WordPiece tokens are planned initially?","relevant_chunk_ids":["emb-4"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"NU-03","category":"numerical","query":"How many special tokens are added to a single MiniLM text sequence?","relevant_chunk_ids":["emb-3"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"NU-04","category":"numerical","query":"What is the configured Sentence Transformers sequence limit?","relevant_chunk_ids":["emb-2"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"CQ-01","category":"challenging_overlap","query":"When comparing hash validation and vector payload metadata, which mechanism detects duplicate source files?","relevant_chunk_ids":["ing-4"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"CQ-02","category":"challenging_overlap","query":"Which page-preservation feature belongs to PDFs rather than Word extraction?","relevant_chunk_ids":["ing-2","ing-3"],"document_id":"doc-ingestion","annotation_status":"preliminary_unverified"},
+    {"question_id":"CQ-03","category":"challenging_overlap","query":"How do embedding sequence limits differ from the underlying BERT positional capacity?","relevant_chunk_ids":["emb-2"],"document_id":"doc-embeddings","annotation_status":"preliminary_unverified"},
+    {"question_id":"CQ-04","category":"challenging_overlap","query":"Should the payload document filter occur before or after vector ranking?","relevant_chunk_ids":["ret-2","ret-5"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"},
+    {"question_id":"CQ-05","category":"challenging_overlap","query":"Why might perfect Recall@K on this sample not prove general retrieval quality?","relevant_chunk_ids":["ret-6"],"document_id":"doc-retrieval","annotation_status":"preliminary_unverified"}
+  ]
+}

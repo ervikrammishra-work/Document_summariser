@@ -13,6 +13,13 @@ flowchart LR
     Chunk --> Metadata[Metadata Generation]
     Metadata --> JSON[Local JSON Storage]
     JSON --> Results[Document and Chunk APIs]
+
+    Results --> MiniLM[MiniLM WordPiece Chunking]
+    MiniLM --> Embed[384-Dimensional CPU Embeddings]
+    Embed --> Qdrant[Persistent Local Qdrant]
+    Query[Retrieval Query] --> EmbedQuery[Normalized Query Embedding]
+    EmbedQuery --> Qdrant
+    Qdrant --> Ranked[Ranked Chunk Results]
 ```
 
 ## Components

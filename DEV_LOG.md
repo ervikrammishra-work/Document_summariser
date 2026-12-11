@@ -96,6 +96,86 @@
 - Documented the initial Day 2 configuration as 220 MiniLM WordPiece tokens with 40 tokens of overlap
 - Scheduled MiniLM tokenizer integration and oversized-chunk validation for the start of Day 2
 - Added corrupted-DOCX, invalid-configuration, Unicode, content-preservation, and token-limit tests
+
+## Day 2 Stage 1
+
+- Status: Complete
+- Repository audit confirmed the existing FastAPI ingestion implementation and 23 passing tests
+- Installed Sentence Transformers 6.3.0 and Qdrant Client 1.20.0
+- NumPy 2.4.6 was already installed
+- Verified the official MiniLM Sentence Transformers configuration reports `max_seq_length: 256`
+- No embedding, vector-store, or retrieval implementation has been added yet
+
+## Day 2 Stage 2
+
+- Status: Complete
+- Added package boundaries for embeddings, vector storage, and retrieval
+- Added initial embedding and retrieval Pydantic schemas
+- Verified package imports and retained the 23-test Day 1 baseline
+
+## Day 2 Stage 3
+
+- Status: Complete
+- Loaded the real MiniLM Hugging Face WordPiece tokenizer
+- Verified 2 special tokens for `[CLS]` and `[SEP]`
+- Added 220-content-token/40-overlap embedding-compatible chunking
+- Added oversized-text and invalid-configuration validation
+- Full suite result: 27 passed
+
+## Day 2 Stage 4
+
+- Status: Complete
+- Added a CPU-only Sentence Transformers model wrapper
+- Verified real MiniLM embeddings are 384-dimensional normalized NumPy vectors
+- Added batch-size, shape, finite-value, and empty-text validation
+- Full suite result: 28 passed
+
+## Day 2 Stage 5
+
+- Status: Complete
+- Added persistent local Qdrant collection creation
+- Added metadata-bearing chunk upserts and document deletion
+- Added point-count verification and collection dimension checks
+- Full suite result: 29 passed
+
+## Day 2 Stage 6
+
+- Status: Complete
+- Added direct NumPy cosine similarity
+- Added Qdrant semantic search and document-ID filtering
+- Full suite result: 31 passed
+
+## Day 2 Stage 7
+
+- Status: Complete
+- Added embedding model metadata and document-index endpoints
+- Added semantic retrieval endpoint
+- Added a process-level shared Qdrant store to avoid local-storage lock conflicts
+- Full suite result: 33 passed
+
+## Day 2 Stage 8
+
+- Status: Complete
+- Added an original six-query retrieval benchmark
+- Ran real MiniLM and temporary-Qdrant retrieval
+- Actual benchmark: MRR 1.0, Recall@1 1.0, Recall@3 1.0, Recall@5 1.0
+- Actual JSON and CSV results saved under `results/day2/`
+- Full suite result: 34 passed
+
+## Day 2 Stage 9
+
+- Status: Complete
+- Final suite result: 34 passed
+- Existing five PyMuPDF SWIG deprecation warnings remain dependency-internal
+- No new Sentence Transformers, Qdrant, NumPy, or tokenizer API warnings remain
+- Secrets, uploads, processed JSON, and Qdrant storage are excluded from Git
+
+## Day 2 Stage 10
+
+- Status: Complete
+- Updated architecture documentation with embeddings, Qdrant, and retrieval
+- Updated AI usage and Day 2 scope
+- Added the ignored Qdrant data-directory placeholder
 - Verified the five warnings originate from SWIG-generated PyMuPDF types; no unsafe dependency downgrade or warning suppression was applied
 
 ## Stage 11
@@ -105,6 +185,17 @@
 - Added Mermaid ingestion architecture
 - Updated README with setup, execution, API, testing, and limitations
 - Updated technical decisions and bug log
+
+## Day 2 final audit
+
+- Status: Complete
+- Expanded benchmark coverage to 30 preliminary, unverified questions
+- Added and manually example-tested Precision@K, Recall@K, Hit Rate@K and MRR
+- Ran Top-K, chunk-size, chunk-overlap, keyword/semantic and document-filter experiments
+- Added Qdrant persistence, reindex, duplicate, deletion, isolation, empty-store and failure tests
+- Added index status reporting
+- Full suite final result: 41 passed
+- Added comparative benchmark JSON and CSV outputs
 
 ## Next
 

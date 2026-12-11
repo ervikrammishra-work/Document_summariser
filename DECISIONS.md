@@ -31,3 +31,66 @@ The initial Day 2 configuration is **220 MiniLM WordPiece tokens with 40 tokens 
 The existing Day 1 384-token `cl100k_base` default remains a preprocessing benchmark, not an embedding-safe limit. It must not be treated as measured compatibility with MiniLM.
 
 At the beginning of Day 2, the real MiniLM tokenizer and sequence limit must be integrated. Oversized chunks must be detected and rejected or split before embedding. Otherwise, embedding libraries may silently truncate text and lose the end of a chunk.
+
+## Day 2 tokenizer implementation
+
+- Loaded `sentence-transformers/all-MiniLM-L6-v2` with Hugging Face `AutoTokenizer`.
+- Measured and verified 2 BERT special tokens for this tokenizer.
+- Configured 220 content tokens and 40 content-token overlap.
+- Limited the sum of content and special tokens to 256.
+- Added direct Python recursive boundary chunking rather than LangChain text splitting for this embedding path.
+- Kept Day 1 `cl100k_base` chunking and experiment files unchanged.
+
+## Day 2 embedding generation
+
+- Sentence Transformers 6.3.0 provides local CPU model loading and normalized NumPy embeddings.
+- all-MiniLM-L6-v2 produces 384-dimensional vectors.
+- A 32-text default batch size balances memory and throughput on CPU.
+- Embeddings are normalized before cosine-style retrieval.
+- The service validates row count, dimension, and finite values rather than trusting model output.
+
+## Day 2 local vector store
+
+- Qdrant Client 1.20.0 uses a persistent local path on macOS.
+- Collection `documind_chunks` uses cosine distance and 384 dimensions.
+- Chunk IDs are converted to UUIDs for Qdrant point IDs.
+- Chunk metadata is stored with the vector payload.
+- Re-upserting the same chunk ID replaces rather than duplicates the point.
+- Document deletion uses a `document_id` payload filter.
+
+## Day 2 semantic retrieval
+
+- Queries use the same MiniLM model and normalization as document chunks.
+- Qdrant cosine search is the primary similarity mechanism.
+- Optional `document_id` filtering is implemented with a Qdrant payload filter.
+- Retrieved payloads are reconstructed as Pydantic `DocumentChunk` values.
+
+## Day 2 API integration
+
+- Embedding metadata is available without loading the model for a basic configuration check.
+- Document indexing re-chunks existing stored chunk text with the 220/40 MiniLM configuration.
+- Retrieval requires the query to pass the same MiniLM tokenizer validation.
+- Local Qdrant uses one process-level client because Qdrant local storage does not allow concurrent clients on the same path.
+
+## Day 2 benchmark
+
+- The benchmark uses six original document-filtered questions and their relevant chunk IDs.
+- MRR and Recall@1, @3, and @5 are measured against real MiniLM embeddings.
+- The temporary Qdrant index prevents benchmark results from being mixed with application data.
+- Actual metrics are retained in `results/day2/` and should not be generalized beyond this small benchmark.
+
+## Day 2 final audit
+
+- The 30 benchmark annotations are unverified until manual review.
+- Precision averages the fraction of returned K results that are relevant.
+- Recall averages the fraction of relevant evidence returned.
+- Hit rate is binary for each query.
+- MRR uses the rank of the first relevant result.
+- Document-filtered and all-document retrieval are separate tasks.
+- Simple keyword matching is not BM25 or hybrid retrieval.
+- Comparative experiments use actual MiniLM embeddings and temporary isolated Qdrant stores.
+- Actual benchmark observations:
+  - Top-K filtered Recall@10 was 1.0 and MRR was 0.8042.
+  - The 64, 128 and 220 chunk-size runs had MRR 0.7667.
+  - Overlap 0 and 40 had MRR 0.7994; overlap 20 had MRR 0.7667.
+  - Semantic retrieval exceeded simple keyword matching for this benchmark.

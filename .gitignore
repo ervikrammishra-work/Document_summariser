@@ -25,6 +25,9 @@ data/processed/*
 !data/processed/.gitkeep
 !data/processed/chunking_experiment.json
 !data/processed/chunking_experiment.csv
+data/qdrant/*
+!data/qdrant/.gitkeep
+!data/qdrant/.gitkeep
 
 # OS and editor files
 .DS_Store

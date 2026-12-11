@@ -29,6 +29,9 @@ class DocumentChunk(BaseModel):
     character_count: int
     token_count: int
     chunking_strategy: str
+    tokenizer_name: str = "cl100k_base"
+    content_token_count: int | None = None
+    sequence_token_count: int | None = None
 
 
 class DocumentUploadResponse(BaseModel):

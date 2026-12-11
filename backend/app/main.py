@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
 from backend.app.api.documents import router as documents_router
+from backend.app.api.embeddings import router as embeddings_router
+from backend.app.api.retrieval import router as retrieval_router
+from backend.app.api.vector_store import router as vector_store_router
 from backend.app.config import settings
 
 
@@ -11,6 +14,9 @@ app = FastAPI(
 )
 
 app.include_router(documents_router)
+app.include_router(embeddings_router)
+app.include_router(retrieval_router)
+app.include_router(vector_store_router)
 
 
 @app.get("/")

@@ -1,0 +1,11 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "device": "cpu",
+  "embedding_count": 3,
+  "embedding_dimension": 384,
+  "vector_shape": [
+    3,
+    384
+  ],
+  "normalized": true
+}

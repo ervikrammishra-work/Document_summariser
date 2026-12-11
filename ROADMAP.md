@@ -12,6 +12,10 @@ Begin by integrating the actual `sentence-transformers/all-MiniLM-L6-v2` WordPie
 
 At the start of Day 2, add oversized-chunk validation and tests that fail rather than silently passing an over-limit chunk to embedding truncation. Preserve the existing Day 1 `cl100k_base` experiment files as preprocessing benchmarks; do not reinterpret or replace their measured results.
 
+Day 2 now integrates MiniLM, normalized 384-dimensional embeddings, persistent local Qdrant storage, semantic search, document-specific filtering, and reproducible benchmark metrics. LLM answer generation remains outside scope.
+
+The final audit adds 30 preliminary benchmark questions, metric verification, comparative retrieval experiments, reliability tests, and vector-store status reporting. No Day 3 functionality is included.
+
 ## Day 3: Vector storage
 
 Store document embeddings in a vector database and implement metadata filtering.

@@ -54,3 +54,45 @@ def test_document_upload(tmp_path, monkeypatch) -> None:
     document_id = body["document_id"]
     assert client.get(f"/api/documents/{document_id}").status_code == 200
     assert client.get(f"/api/documents/{document_id}/chunks").status_code == 200
+
+
+def test_embedding_model_endpoint() -> None:
+    response = client.get("/api/embeddings/model")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["embedding_dimension"] == 384
+    assert body["effective_max_sequence_length"] == 256
+
+
+def test_retrieval_endpoint(monkeypatch) -> None:
+    from backend.app.api import retrieval
+
+    class FakeSemanticSearch:
+        def search(self, query: str, top_k: int, document_id: str | None):
+            assert query == "How is text extracted?"
+            assert top_k == 3
+            assert document_id is None
+            return []
+
+    monkeypatch.setattr(retrieval, "semantic_search", FakeSemanticSearch())
+    response = client.post(
+        "/api/retrieval/search",
+        json={
+            "query": "How is text extracted?",
+            "top_k": 3,
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+def test_vector_store_status_endpoint() -> None:
+    response = client.get("/api/vector-store/status")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["collection_name"] == "documind_chunks"
+    assert body["vector_dimension"] == 384
+    assert isinstance(body["point_count"], int)

@@ -18,6 +18,15 @@ class Settings(BaseSettings):
     supported_file_formats: list[str] = ["pdf", "docx", "txt"]
     default_chunk_size: int = Field(default=384, gt=0)
     default_chunk_overlap: int = Field(default=50, ge=0)
+    embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dimension: int = Field(default=384, gt=0)
+    embedding_max_sequence_length: int = Field(default=256, gt=0)
+    embedding_chunk_size: int = Field(default=220, gt=0)
+    embedding_chunk_overlap: int = Field(default=40, ge=0)
+    embedding_device: str = "cpu"
+    embedding_batch_size: int = Field(default=32, gt=0)
+    qdrant_path: Path = Path("data/qdrant")
+    qdrant_collection_name: str = "documind_chunks"
 
     @field_validator("supported_file_formats", mode="before")
     @classmethod

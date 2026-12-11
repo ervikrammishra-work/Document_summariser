@@ -1,0 +1,97 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "query_count": 6,
+  "mean_reciprocal_rank": 1.0,
+  "mean_recall_at_1": 1.0,
+  "mean_recall_at_3": 1.0,
+  "mean_recall_at_5": 1.0,
+  "queries": [
+    {
+      "query": "How are PDF and DOCX text extracted?",
+      "document_id": "doc-a",
+      "relevant_chunk_ids": [
+        "bench-ingestion-1"
+      ],
+      "ranked_chunk_ids": [
+        "bench-ingestion-1",
+        "bench-cleaning-1"
+      ],
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "query": "Which preprocessing step preserves technical terms and paragraphs?",
+      "document_id": "doc-a",
+      "relevant_chunk_ids": [
+        "bench-cleaning-1"
+      ],
+      "ranked_chunk_ids": [
+        "bench-cleaning-1",
+        "bench-ingestion-1"
+      ],
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "query": "Why is overlap useful in recursive chunking?",
+      "document_id": "doc-b",
+      "relevant_chunk_ids": [
+        "bench-chunking-1"
+      ],
+      "ranked_chunk_ids": [
+        "bench-chunking-1"
+      ],
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "query": "What is the embedding vector dimension?",
+      "document_id": "doc-c",
+      "relevant_chunk_ids": [
+        "bench-embeddings-1"
+      ],
+      "ranked_chunk_ids": [
+        "bench-embeddings-1"
+      ],
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "query": "Where are embeddings and metadata persisted?",
+      "document_id": "doc-d",
+      "relevant_chunk_ids": [
+        "bench-qdrant-1"
+      ],
+      "ranked_chunk_ids": [
+        "bench-qdrant-1"
+      ],
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "query": "How does cosine semantic search rank text chunks?",
+      "document_id": "doc-e",
+      "relevant_chunk_ids": [
+        "bench-retrieval-1"
+      ],
+      "ranked_chunk_ids": [
+        "bench-retrieval-1"
+      ],
+      "reciprocal_rank": 1.0,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0
+    }
+  ]
+}

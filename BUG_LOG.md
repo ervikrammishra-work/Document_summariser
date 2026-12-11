@@ -36,3 +36,28 @@
 - **Cause:** The underlying BERT architecture's 512 positional embeddings were confused with the Sentence Transformers configuration's default `max_seq_length`.
 - **Correction:** The Sentence Transformers default is 256 tokens. The initial Day 2 configuration will use 220 MiniLM WordPiece tokens with 40-token overlap.
 - **Remaining risk:** `cl100k_base` counts are not MiniLM WordPiece counts. Oversized MiniLM chunks can be silently truncated unless Day 2 integrates and validates against the real tokenizer.
+
+## Day 2 tokenizer validation
+
+- **Finding:** The real Hugging Face MiniLM tokenizer reports 2 special tokens for a single text sequence.
+- **Risk addressed:** Configuration validation now rejects chunk-size-plus-special-token sequences above 256.
+- **Test coverage:** Added real-tokenizer loading and focused validity tests.
+
+## Sentence Transformers API warning
+
+- **Issue:** The first embedding test used `get_sentence_embedding_dimension()`, which emitted a FutureWarning.
+- **Fix:** Replaced it with the supported `get_embedding_dimension()` API.
+- **Result:** The embedding test passes without the new deprecation warning.
+
+## Local Qdrant concurrent clients
+
+- **Issue:** Opening two Qdrant local clients against `data/qdrant` raised `AlreadyLocked`.
+- **Cause:** The embeddings and retrieval routers independently initialized local Qdrant.
+- **Fix:** Added a process-level singleton store used by both routers.
+- **Result:** API tests pass with one local Qdrant client.
+
+## Comparative benchmark CSV
+
+- **Issue:** The initial comparative run failed at CSV export because result rows had different metric fields.
+- **Fix:** CSV export now uses the union of all row field names.
+- **Result:** JSON and CSV comparative outputs were generated.
