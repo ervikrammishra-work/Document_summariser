@@ -35,3 +35,13 @@ Evaluate retrieval and answer quality with a reproducible framework.
 ## Day 7: Frontend and final integration
 
 Create the user interface, integrate end-to-end workflows, and prepare final documentation.
+
+## Day 3 audit status
+
+- Groq SDK, baseline generation, context construction, basic RAG, citations, and chat APIs are implemented
+- Live smoke test and model availability verification passed
+- Two split TXT benchmark documents were indexed
+- 30-case baseline/RAG live comparison completed with actual provider measurements
+- Remaining provider failures are limited to baseline cases `gf-04` and `gf-15`
+- Generation benchmark and resumable comparison tooling are present
+- Day 4 advanced retrieval and reranking work is not included

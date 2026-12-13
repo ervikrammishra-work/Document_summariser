@@ -182,3 +182,95 @@ These findings are preliminary and annotation status must be reviewed manually.
 - No OCR for scanned PDFs
 - JSON is temporary local storage
 - No frontend
+
+## Day 3: Groq generation and basic RAG
+
+Set `GROQ_API_KEY` in a local `.env` file. The repository intentionally does not
+contain credentials. Existing ingestion and retrieval APIs start and work without
+an API key; generation endpoints return a configuration error until one is set.
+
+The default generation model is `openai/gpt-oss-20b`. Groq is a hosted inference
+API: the system prompt sets assistant behavior, the user message supplies the
+question, and optional history supplies earlier conversational turns. Temperature
+controls randomness, token counts measure input/output text units, and the context
+window limits the complete prompt. Structured outputs constrain JSON formatting;
+they do not prove that facts are grounded in uploaded documents.
+
+The baseline and RAG endpoints are:
+
+- `POST /api/chat/baseline` - general-knowledge control with no document evidence
+- `POST /api/chat/rag` - MiniLM retrieval, source context construction, Groq
+  generation, and deterministic citation validation
+
+Example RAG request:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/chat/rag \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What is a primary key?","top_k":5}'
+```
+
+Context uses temporary `[S1]`, `[S2]`, and similar identifiers. These map only to
+selected retrieved chunks. Citations include actual document and chunk metadata,
+and page numbers are retained only when the source chunk has a real page number.
+The context builder uses `cl100k_base` for a documented estimate and reserves
+512 tokens for instructions, question, history, and output. It includes complete
+chunks only; it never truncates a chunk silently.
+
+Live API smoke test:
+
+```bash
+GROQ_API_KEY=<your-local-key> uv run python scripts/test_llm.py
+```
+
+Generation benchmark comparison:
+
+```bash
+uv run python scripts/compare_generation.py --resume
+```
+
+Live calls are intentionally kept outside `pytest`. The deterministic suite mocks
+external services and does not require credentials.
+
+## Day 3 audit and live verification
+
+The Groq SDK is installed and deterministic tests cover missing authentication,
+network failures, rate limits, malformed structured responses, fabricated citations,
+empty evidence, and follow-up query rewriting.
+
+Live Groq verification passed. The configured model was
+`openai/gpt-oss-20b`; the smoke test returned valid structured JSON, used 320
+total tokens, finished with `stop`, and took 2.716 seconds.
+
+The benchmark used two indexed TXT evidence documents derived from the existing
+sample: `day3_sample_part1.txt` and `day3_sample_part2.txt`. Their scopes are
+recorded in `datasets/generation_benchmark.json`.
+
+Actual 30-case comparison results:
+
+- Baseline exact match: 0.0
+- Baseline mean token F1: 0.07958
+- Baseline mean latency: 1.08045 seconds
+- Baseline P95 latency: 2.85196 seconds
+- Baseline API failure rate: 6.67% (2 of 30 cases)
+- Baseline token consumption: 13,205 tokens
+- RAG exact match: 0.03333 (1 of 30)
+- RAG mean token F1: 0.37808
+- RAG mean latency: 1.84853 seconds
+- RAG P95 latency: 4.41479 seconds
+- RAG API failure rate: 0%
+- RAG token consumption: 41,829 tokens
+- RAG citation validity: 100%
+- RAG correct refusal rate: 100%
+- RAG false refusal rate: 8.70%
+
+The benchmark at `datasets/generation_benchmark.json` contains 30 preliminary,
+AI-generated and manually unverified cases. Run the resumable comparison after
+validating a local key and providing an indexed document:
+
+```bash
+uv run python scripts/compare_generation.py --document-id <id> --resume
+```
+
+The export is written to `results/day3/generation_comparison.json` and
+`results/day3/generation_comparison.csv`.

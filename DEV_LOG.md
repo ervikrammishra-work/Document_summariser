@@ -200,3 +200,17 @@
 ## Next
 
 The next approved stage will begin only after explicit approval.
+
+## Day 3 audit
+
+- Status: Implementation complete; live provider and benchmark verification completed
+- Full deterministic suite: 56 tests passed
+- Groq SDK: `groq==1.7.0`
+- Added baseline LLM, RAG pipeline, context construction, citation validation, structured output schemas, conversation history, query rewriting, chat APIs, live smoke script, benchmark dataset, and resumable comparison export
+- Identified and fixed standalone script import behavior
+- Identified comma-separated Pydantic list parsing for `SUPPORTED_FILE_FORMATS`
+- Live smoke test passed with 320 total tokens and a 2.716-second generation latency
+- Indexed benchmark documents: 43 and 112 MiniLM chunks for the two split evidence files
+- Live comparison: RAG 0% API failures, 100% citation validity, 100% correct refusal, 8.70% false refusal
+- Baseline 6.67% API failures; two remaining failures were `gf-04` and `gf-15`
+- Actual JSON/CSV exports are stored under `results/day3/`

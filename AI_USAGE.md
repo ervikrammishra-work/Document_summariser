@@ -34,3 +34,12 @@
 ## To be recorded later
 
 Generated code, reviewed code, manual implementations, tests, fixes, and experimental observations should be added as work progresses.
+
+## Day 3
+
+- AI-assisted: Groq integration, baseline generation, RAG orchestration, context formatting, citation validation, structured output, follow-up rewriting, benchmark and metric scripts, and documentation
+- Independent verification: repository review and local `.env` configuration completed
+- Live provider calls: smoke test and 30-case benchmark completed
+- Generated benchmark annotations: preliminary and unverified
+- Citation validity and factual correctness are recorded separately
+- Actual benchmark metrics and provider failures are retained in `results/day3/`

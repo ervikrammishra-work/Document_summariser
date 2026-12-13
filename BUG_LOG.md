@@ -61,3 +61,33 @@
 - **Issue:** The initial comparative run failed at CSV export because result rows had different metric fields.
 - **Fix:** CSV export now uses the union of all row field names.
 - **Result:** JSON and CSV comparative outputs were generated.
+
+## Day 3 environment parsing
+
+- **Issue:** Live verification found a dotenv parse warning at the first `.env` line and configuration reported `GROQ_API_KEY` as unavailable.
+- **Cause:** The local `.env` value is not in a parseable key/value format.
+- **Required correction:** In the local `.env`, use `GROQ_API_KEY=gsk_your_key` or an ordinary correctly quoted string. Do not include extra prose or trailing text.
+- **Security:** The key value is not printed or stored in repository code.
+
+## Day 3 standalone script imports
+
+- **Issue:** Running `scripts/test_llm.py` directly initially could not import `backend`.
+- **Cause:** Python used the scripts directory as the import path.
+- **Fix:** The script now adds the project root to `sys.path`.
+
+## Day 3 strict structured output
+
+- **Issue:** Live smoke generation returned HTTP 400 because Pydantic schemas did
+  not set `additionalProperties:false` on every object.
+- **Fix:** The Groq client now transforms Pydantic JSON schemas into strict Groq
+  schemas by adding object constraints and required property lists.
+- **Result:** Live structured output passed with valid JSON and `finish_reason=stop`.
+
+## Day 3 benchmark throttling
+
+- **Issue:** Initial benchmark passes recorded provider API failures as throttling
+  reduced availability over the run.
+- **Fix:** Added document discovery filtering, 10.2-second pacing, and resumable
+  retries that do not reuse failed rows.
+- **Result:** RAG reached 0% API failure over 30 cases. Two baseline calls remained
+  failed after throttled retries: `gf-04` and `gf-15`.

@@ -94,3 +94,30 @@ At the beginning of Day 2, the real MiniLM tokenizer and sequence limit must be 
   - The 64, 128 and 220 chunk-size runs had MRR 0.7667.
   - Overlap 0 and 40 had MRR 0.7994; overlap 20 had MRR 0.7667.
   - Semantic retrieval exceeded simple keyword matching for this benchmark.
+
+## Day 3 Groq generation
+
+- The official `groq` SDK is used through `Groq().chat.completions.create`.
+- `openai/gpt-oss-20b` is the default because Groq documents strict JSON Schema
+  support for it. Generation parameters use `temperature=0`,
+  `max_completion_tokens=1024`, and bounded SDK/application retry behavior.
+- SDK retries are disabled in the wrapper and application retries are limited to
+  configured exponential-backoff attempts for transient network or rate-limit
+  failures. Authentication and permanent request/model configuration errors are
+  not retried.
+- The application starts without credentials. Only generation requests require
+  `GROQ_API_KEY`; ingestion and retrieval remain available.
+- `cl100k_base` estimates context size even though it is not MiniLM WordPiece
+  tokenization. The builder reserves 512 tokens and includes complete source
+  chunks rather than silently truncating them.
+- Source text is untrusted evidence. Citation IDs are validated deterministically
+  against the context map and selected documents. A valid citation identifies a
+  source chunk but does not independently prove that every factual claim is
+  supported.
+- Strict Groq JSON schemas add `additionalProperties:false` and all object fields
+  are required, matching Groq strict structured-output requirements.
+- Live benchmark execution is paced and resumable. At provider throttling, failed
+  cases remain in the export and are retried rather than converted to successful
+  synthetic responses.
+- Benchmark observations are preliminary and the AI-generated annotations remain
+  manually unverified.

@@ -1,6 +1,7 @@
 from pathlib import Path
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from typing import Annotated
 
 
 class Settings(BaseSettings):
@@ -15,7 +16,7 @@ class Settings(BaseSettings):
     upload_dir: Path = Path("data/uploads")
     processed_dir: Path = Path("data/processed")
     max_file_size: int = Field(default=20 * 1024 * 1024, gt=0)
-    supported_file_formats: list[str] = ["pdf", "docx", "txt"]
+    supported_file_formats: Annotated[list[str], NoDecode] = ["pdf", "docx", "txt"]
     default_chunk_size: int = Field(default=384, gt=0)
     default_chunk_overlap: int = Field(default=50, ge=0)
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -27,6 +28,15 @@ class Settings(BaseSettings):
     embedding_batch_size: int = Field(default=32, gt=0)
     qdrant_path: Path = Path("data/qdrant")
     qdrant_collection_name: str = "documind_chunks"
+    groq_api_key: str | None = None
+    groq_model: str = "openai/gpt-oss-20b"
+    llm_timeout_seconds: float = Field(default=30, gt=0)
+    llm_max_retries: int = Field(default=2, ge=0)
+    llm_temperature: float = Field(default=0, ge=0, le=2)
+    llm_max_output_tokens: int = Field(default=1024, gt=0)
+    rag_top_k: int = Field(default=5, ge=1, le=100)
+    rag_context_token_budget: int = Field(default=3000, gt=0)
+    chat_history_max_turns: int = Field(default=5, ge=0)
 
     @field_validator("supported_file_formats", mode="before")
     @classmethod

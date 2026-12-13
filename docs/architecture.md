@@ -30,3 +30,25 @@ flowchart LR
 - **Chunker:** Manual fixed-size chunking and LangChain recursive splitting.
 - **Pipeline:** Hashes, extracts, cleans, chunks, and stores documents as JSON.
 - **Storage:** Temporary local JSON in `data/processed/`.
+
+## Day 3 architecture
+
+```mermaid
+flowchart LR
+    Question[Question and Optional History] --> Rewrite[Optional Contextual Query Rewrite]
+    Rewrite --> Embed[MiniLM Query Embedding]
+    Embed --> Filter[Selected-Document Filter]
+    Filter --> Qdrant[Qdrant Semantic Retrieval]
+    Qdrant --> Context[Context Builder]
+    Context --> Groq[Groq Chat Completions]
+    Groq --> Parse[Pydantic Structured-Output Validation]
+    Parse --> Cite[Deterministic Citation Validation]
+    Cite --> Answer[Grounded RAG Response]
+    Baseline[Baseline Question] --> Groq
+```
+
+The baseline bypasses retrieval and document context. RAG uses only chunks retrieved
+through the selected document scope. Temporary source IDs map to real chunks and
+are validated before response delivery. A citation proves that an identifier maps
+to a retrieved source; it does not prove that every sentence in the answer is
+factually supported.

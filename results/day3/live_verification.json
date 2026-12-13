@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "reason": "Local environment loaded and the configured Groq model completed a live structured-output smoke test.",
+  "key_printed": false,
+  "model_availability_verified": true,
+  "configured_model": "openai/gpt-oss-20b",
+  "smoke_test_executed": true,
+  "structured_output_verified": true,
+  "smoke_answer_status": "answered",
+  "latency_seconds": 2.7164678750559688,
+  "token_usage": {
+    "prompt_tokens": 250,
+    "completion_tokens": 70,
+    "total_tokens": 320
+  },
+  "finish_reason": "stop"
+}
