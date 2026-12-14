@@ -1,0 +1,671 @@
+{
+  "status": "preliminary_unverified",
+  "annotation_status": "preliminary_unverified_ai_generated",
+  "manual_review_required": true,
+  "query_count": 30,
+  "candidate_k": 20,
+  "fusion_top_k": 15,
+  "final_top_k": 5,
+  "rrf_k": 60,
+  "strategies": {
+    "dense": {
+      "precision_at_5": 0.21333333333333343,
+      "recall_at_5": 0.9666666666666667,
+      "hit_rate_at_5": 0.9666666666666667,
+      "mrr": 0.7994444444444444,
+      "dense_retrieval_latency_seconds": 0.09827820770442486,
+      "sparse_retrieval_latency_seconds": 0.0,
+      "fusion_latency_seconds": 0.0
+    },
+    "bm25": {
+      "precision_at_5": 0.1733333333333334,
+      "recall_at_5": 0.7833333333333333,
+      "hit_rate_at_5": 0.8,
+      "mrr": 0.6361111111111111,
+      "dense_retrieval_latency_seconds": 0.0,
+      "sparse_retrieval_latency_seconds": 0.00046649668365716934,
+      "fusion_latency_seconds": 0.0
+    },
+    "hybrid": {
+      "precision_at_5": 0.21333333333333343,
+      "recall_at_5": 0.9666666666666667,
+      "hit_rate_at_5": 0.9666666666666667,
+      "mrr": 0.7938888888888889,
+      "dense_retrieval_latency_seconds": 0.08654962293803692,
+      "sparse_retrieval_latency_seconds": 0.0007886672392487526,
+      "fusion_latency_seconds": 0.000600161962211132
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "DF-01",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-2:0\", \"ing-2:1\", \"ing-1:0\", \"ing-3:1\", \"ing-2:2\"]",
+      "reference_evidence": "[\"ing-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-02",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-3:0\", \"ing-5:0\", \"ing-1:0\", \"ing-2:2\", \"ing-2:0\"]",
+      "reference_evidence": "[\"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-03",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-4:0\", \"ing-4:1\", \"ing-1:0\", \"ing-2:1\", \"ing-4:2\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-04",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-2:2\", \"emb-1:0\", \"emb-4:0\", \"emb-4:1\", \"emb-5:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-05",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-2:0\", \"emb-1:0\", \"emb-3:1\", \"emb-4:0\", \"emb-2:1\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-06",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-5:0\", \"emb-2:2\", \"emb-4:1\", \"emb-4:0\", \"emb-1:0\"]",
+      "reference_evidence": "[\"emb-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-07",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-1:0\", \"ret-2:0\", \"ret-5:0\", \"ret-1:1\", \"ret-6:1\"]",
+      "reference_evidence": "[\"ret-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-08",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-2:0\", \"ret-5:0\", \"ret-1:0\", \"ret-6:1\", \"ret-3:1\"]",
+      "reference_evidence": "[\"ret-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-01",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-4:0\", \"ing-1:0\", \"ing-4:1\", \"ing-2:1\", \"ing-4:2\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-02",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-3:1\", \"ing-2:0\", \"ing-1:0\", \"ing-2:2\", \"ing-2:1\"]",
+      "reference_evidence": "[\"ing-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-03",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-5:0\", \"ing-1:0\", \"ing-2:2\", \"ing-3:0\", \"ing-2:1\"]",
+      "reference_evidence": "[\"ing-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-04",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-5:0\", \"ing-3:0\", \"ing-1:0\", \"ing-2:1\", \"ing-2:2\"]",
+      "reference_evidence": "[\"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-05",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-2:2\", \"emb-4:0\", \"emb-5:0\", \"emb-4:1\", \"emb-1:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-06",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-2:1\", \"emb-4:1\", \"emb-4:0\", \"emb-2:0\", \"emb-2:2\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-07",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-4:0\", \"emb-2:2\", \"emb-2:0\", \"emb-5:0\", \"emb-4:1\"]",
+      "reference_evidence": "[\"emb-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-08",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-5:0\", \"emb-4:1\", \"emb-2:1\", \"emb-4:0\", \"emb-2:2\"]",
+      "reference_evidence": "[\"emb-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-01",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-3:0\", \"emb-3:1\", \"emb-2:0\", \"emb-1:0\", \"emb-4:0\"]",
+      "reference_evidence": "[\"emb-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-02",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-1:0\", \"ret-2:0\", \"ret-6:0\", \"ret-5:0\", \"ret-2:1\"]",
+      "reference_evidence": "[\"ret-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-03",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-3:0\", \"ret-3:1\", \"ret-4:0\", \"ret-6:1\", \"ret-6:0\"]",
+      "reference_evidence": "[\"ret-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-04",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-4:0\", \"ret-3:1\", \"ret-3:0\", \"ret-4:1\", \"ret-6:0\"]",
+      "reference_evidence": "[\"ret-3:0\", \"ret-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-05",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-4:1\", \"ret-2:1\", \"ret-5:1\", \"ret-3:1\", \"ret-4:0\"]",
+      "reference_evidence": "[\"ret-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-01",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-2:2\", \"emb-4:0\", \"emb-1:0\", \"emb-3:0\", \"emb-5:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-02",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-4:0\", \"emb-3:0\", \"emb-2:0\", \"emb-4:1\", \"emb-3:1\"]",
+      "reference_evidence": "[\"emb-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-03",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-3:0\", \"emb-2:0\", \"emb-3:1\", \"emb-4:0\", \"emb-1:0\"]",
+      "reference_evidence": "[\"emb-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-04",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-2:0\", \"emb-1:0\", \"emb-4:0\", \"emb-4:2\", \"emb-3:1\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-01",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-4:0\", \"ing-4:1\", \"ing-1:0\", \"ing-2:1\", \"ing-3:1\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-02",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ing-2:0\", \"ing-2:1\", \"ing-1:0\", \"ing-5:0\", \"ing-3:0\"]",
+      "reference_evidence": "[\"ing-2:0\", \"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-03",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"emb-2:1\", \"emb-2:0\", \"emb-4:0\", \"emb-2:2\", \"emb-3:0\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-04",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-2:0\", \"ret-5:0\", \"ret-1:0\", \"ret-2:1\", \"ret-5:1\"]",
+      "reference_evidence": "[\"ret-2:0\", \"ret-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-05",
+      "retrieval_strategy": "dense",
+      "retrieved_chunk_ids": "[\"ret-6:1\", \"ret-3:1\", \"ret-5:0\", \"ret-1:0\", \"ret-3:0\"]",
+      "reference_evidence": "[\"ret-6:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-01",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-2:0\", \"ing-2:2\", \"ing-2:1\", \"ing-3:1\", \"ing-1:0\"]",
+      "reference_evidence": "[\"ing-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-02",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-3:0\", \"ing-2:1\", \"ing-5:0\"]",
+      "reference_evidence": "[\"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-03",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-4:0\", \"ing-4:1\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-04",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-1:0\", \"emb-4:0\", \"emb-4:1\", \"emb-2:1\", \"emb-2:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-05",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-2:0\", \"emb-4:2\", \"emb-1:0\", \"emb-3:1\", \"emb-4:1\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-06",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-4:1\", \"emb-1:0\"]",
+      "reference_evidence": "[\"emb-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-07",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ret-1:0\", \"ret-3:0\", \"ret-4:0\", \"ret-5:0\", \"ret-2:0\"]",
+      "reference_evidence": "[\"ret-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-08",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ret-2:0\", \"ret-4:0\", \"ret-1:0\", \"ret-5:0\", \"ret-6:1\"]",
+      "reference_evidence": "[\"ret-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-01",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-4:0\", \"ing-1:0\", \"ing-3:1\", \"ing-4:1\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-02",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-2:0\", \"ing-3:1\", \"ing-4:0\", \"ing-2:2\", \"ing-2:1\"]",
+      "reference_evidence": "[\"ing-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-03",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-2:2\", \"ing-2:0\", \"ing-1:0\", \"ing-5:0\"]",
+      "reference_evidence": "[\"ing-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-04",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-3:0\", \"ing-2:2\", \"ing-4:1\", \"ing-3:1\", \"ing-2:0\"]",
+      "reference_evidence": "[\"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-05",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-4:1\", \"emb-1:0\", \"emb-4:0\", \"emb-3:1\", \"emb-5:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-06",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-2:1\", \"emb-3:0\", \"emb-4:0\", \"emb-4:1\", \"emb-1:0\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-07",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-4:2\", \"emb-2:1\", \"emb-4:1\", \"emb-4:0\", \"emb-1:0\"]",
+      "reference_evidence": "[\"emb-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-08",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-2:0\", \"emb-3:1\", \"emb-1:0\", \"emb-5:0\"]",
+      "reference_evidence": "[\"emb-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-01",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-3:0\", \"emb-3:1\", \"emb-2:0\", \"emb-1:0\", \"emb-4:0\"]",
+      "reference_evidence": "[\"emb-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-02",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[]",
+      "reference_evidence": "[\"ret-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-03",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ret-3:1\", \"ret-3:0\", \"ret-5:0\", \"ret-4:1\", \"ret-4:0\"]",
+      "reference_evidence": "[\"ret-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-04",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ret-4:0\", \"ret-3:1\", \"ret-3:2\", \"ret-3:0\"]",
+      "reference_evidence": "[\"ret-3:0\", \"ret-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-05",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ret-4:1\"]",
+      "reference_evidence": "[\"ret-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-01",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-3:0\", \"emb-4:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-02",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-4:0\", \"emb-3:0\", \"emb-3:1\", \"emb-5:0\"]",
+      "reference_evidence": "[\"emb-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-03",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-3:1\", \"emb-3:0\", \"emb-1:0\", \"emb-2:0\", \"emb-5:1\"]",
+      "reference_evidence": "[\"emb-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-04",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-2:0\", \"emb-4:2\", \"emb-1:0\", \"emb-4:1\", \"emb-3:1\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-01",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-4:1\", \"ing-1:1\", \"ing-4:0\", \"ing-5:0\", \"ing-1:0\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-02",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ing-3:0\", \"ing-4:1\"]",
+      "reference_evidence": "[\"ing-2:0\", \"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-03",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"emb-2:1\", \"emb-2:0\", \"emb-3:0\", \"emb-4:0\", \"emb-3:1\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-04",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ret-2:0\", \"ret-2:1\", \"ret-5:1\", \"ret-5:0\", \"ret-1:0\"]",
+      "reference_evidence": "[\"ret-2:0\", \"ret-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-05",
+      "retrieval_strategy": "bm25",
+      "retrieved_chunk_ids": "[\"ret-6:1\", \"ret-6:2\", \"ret-3:1\", \"ret-5:0\", \"ret-3:2\"]",
+      "reference_evidence": "[\"ret-6:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-01",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-2:0\", \"ing-2:1\", \"ing-2:2\", \"ing-1:0\", \"ing-3:1\"]",
+      "reference_evidence": "[\"ing-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-02",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-3:0\", \"ing-5:0\", \"ing-2:1\", \"ing-1:0\", \"ing-2:2\"]",
+      "reference_evidence": "[\"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-03",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-4:0\", \"ing-4:1\", \"ing-1:0\", \"ing-2:1\", \"ing-4:2\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-04",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-1:0\", \"emb-4:0\", \"emb-4:1\", \"emb-2:1\", \"emb-3:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-05",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-2:0\", \"emb-1:0\", \"emb-3:1\", \"emb-4:2\", \"emb-4:1\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-06",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-4:1\", \"emb-1:0\", \"emb-5:0\", \"emb-2:2\", \"emb-4:0\"]",
+      "reference_evidence": "[\"emb-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-07",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-1:0\", \"ret-2:0\", \"ret-5:0\", \"ret-3:0\", \"ret-4:0\"]",
+      "reference_evidence": "[\"ret-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "DF-08",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-2:0\", \"ret-5:0\", \"ret-1:0\", \"ret-6:1\", \"ret-4:0\"]",
+      "reference_evidence": "[\"ret-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-01",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-4:0\", \"ing-1:0\", \"ing-4:1\", \"ing-3:1\", \"ing-2:1\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-02",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-2:0\", \"ing-3:1\", \"ing-2:2\", \"ing-1:0\", \"ing-2:1\"]",
+      "reference_evidence": "[\"ing-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-03",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-2:2\", \"ing-5:0\", \"ing-1:0\", \"ing-2:0\", \"ing-3:0\"]",
+      "reference_evidence": "[\"ing-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-04",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-3:0\", \"ing-5:0\", \"ing-2:2\", \"ing-4:1\", \"ing-2:0\"]",
+      "reference_evidence": "[\"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-05",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-4:1\", \"emb-4:0\", \"emb-1:0\", \"emb-5:0\", \"emb-2:1\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-06",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-2:1\", \"emb-4:1\", \"emb-4:0\", \"emb-3:0\", \"emb-2:0\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-07",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-4:0\", \"emb-4:2\", \"emb-4:1\", \"emb-2:1\", \"emb-2:0\"]",
+      "reference_evidence": "[\"emb-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "PQ-08",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-5:0\", \"emb-2:0\", \"emb-1:0\", \"emb-3:1\", \"emb-4:1\"]",
+      "reference_evidence": "[\"emb-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-01",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-3:0\", \"emb-3:1\", \"emb-2:0\", \"emb-1:0\", \"emb-4:0\"]",
+      "reference_evidence": "[\"emb-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-02",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-1:0\", \"ret-2:0\", \"ret-6:0\", \"ret-5:0\", \"ret-2:1\"]",
+      "reference_evidence": "[\"ret-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-03",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-3:0\", \"ret-3:1\", \"ret-4:0\", \"ret-5:0\", \"ret-4:1\"]",
+      "reference_evidence": "[\"ret-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-04",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-4:0\", \"ret-3:1\", \"ret-3:0\", \"ret-3:2\", \"ret-4:1\"]",
+      "reference_evidence": "[\"ret-3:0\", \"ret-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "TT-05",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-4:1\", \"ret-2:1\", \"ret-5:1\", \"ret-3:1\", \"ret-4:0\"]",
+      "reference_evidence": "[\"ret-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-01",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-4:0\", \"emb-3:0\", \"emb-2:2\", \"emb-1:0\", \"emb-5:0\"]",
+      "reference_evidence": "[\"emb-1:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-02",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-4:0\", \"emb-3:0\", \"emb-3:1\", \"emb-5:0\", \"emb-2:0\"]",
+      "reference_evidence": "[\"emb-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-03",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-3:0\", \"emb-3:1\", \"emb-2:0\", \"emb-1:0\", \"emb-4:0\"]",
+      "reference_evidence": "[\"emb-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "NU-04",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-2:0\", \"emb-1:0\", \"emb-4:2\", \"emb-3:1\", \"emb-4:0\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-01",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-4:1\", \"ing-4:0\", \"ing-1:1\", \"ing-1:0\", \"ing-2:1\"]",
+      "reference_evidence": "[\"ing-4:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-02",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ing-3:0\", \"ing-4:1\", \"ing-2:0\", \"ing-2:1\", \"ing-1:0\"]",
+      "reference_evidence": "[\"ing-2:0\", \"ing-3:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-03",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"emb-2:1\", \"emb-2:0\", \"emb-4:0\", \"emb-3:0\", \"emb-3:1\"]",
+      "reference_evidence": "[\"emb-2:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-04",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-2:0\", \"ret-2:1\", \"ret-5:0\", \"ret-1:0\", \"ret-5:1\"]",
+      "reference_evidence": "[\"ret-2:0\", \"ret-5:0\"]",
+      "annotation_status": "preliminary_unverified"
+    },
+    {
+      "question_id": "CQ-05",
+      "retrieval_strategy": "hybrid",
+      "retrieved_chunk_ids": "[\"ret-6:1\", \"ret-3:1\", \"ret-5:0\", \"ret-6:2\", \"ret-3:0\"]",
+      "reference_evidence": "[\"ret-6:0\"]",
+      "annotation_status": "preliminary_unverified"
+    }
+  ]
+}

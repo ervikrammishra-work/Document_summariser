@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from backend.app.schemas.generation import RAGAnswerStatus
@@ -18,6 +20,9 @@ class RAGChatRequest(BaseModel):
     document_ids: list[str] | None = None
     top_k: int | None = Field(default=None, ge=1, le=100)
     score_threshold: float | None = Field(default=None, ge=-1, le=1)
+    pipeline: Literal["baseline_llm", "basic_rag", "hybrid_rag"] = "basic_rag"
+    retrieval_strategy: Literal["dense", "bm25", "hybrid", "hybrid_reranked"] = "dense"
+    reranking_enabled: bool = True
     history: list[ChatHistoryMessage] = Field(default_factory=list)
 
 

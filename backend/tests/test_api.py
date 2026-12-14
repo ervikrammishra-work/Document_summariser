@@ -88,6 +88,46 @@ def test_retrieval_endpoint(monkeypatch) -> None:
     assert response.json() == []
 
 
+def test_retrieval_request_accepts_hybrid_configuration(monkeypatch) -> None:
+    from backend.app.api import retrieval
+
+    class FakeHybrid:
+        def search(self, **kwargs):
+            assert kwargs["strategy"] == "hybrid"
+            assert kwargs["dense_candidate_k"] == 20
+            assert kwargs["sparse_candidate_k"] == 20
+            assert kwargs["fusion_top_k"] == 15
+            return type("Response", (), {"model_dump": lambda self: {"strategy": "hybrid", "results": []}})()
+
+    monkeypatch.setattr(retrieval, "hybrid_retriever", FakeHybrid())
+    response = client.post(
+        "/api/retrieval/search",
+        json={
+            "query": "primary key",
+            "top_k": 5,
+            "retrieval_strategy": "hybrid",
+            "dense_candidate_k": 20,
+            "sparse_candidate_k": 20,
+            "fusion_top_k": 15,
+            "reranking_enabled": False,
+        },
+    )
+
+    assert response.status_code == 200
+
+
+def test_retrieval_request_rejects_unknown_strategy() -> None:
+    response = client.post(
+        "/api/retrieval/search",
+        json={
+            "query": "primary key",
+            "retrieval_strategy": "unknown",
+        },
+    )
+
+    assert response.status_code == 422
+
+
 def test_vector_store_status_endpoint() -> None:
     response = client.get("/api/vector-store/status")
 

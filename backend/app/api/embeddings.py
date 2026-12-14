@@ -7,6 +7,7 @@ from backend.app.services.embeddings.chunker import minilm_recursive_chunk
 from backend.app.services.embeddings.service import EmbeddingService
 from backend.app.services.ingestion.pipeline import IngestionPipeline
 from backend.app.services.vector_store.instance import get_qdrant_store
+from backend.app.services.retrieval.instance import bm25_retriever
 
 
 router = APIRouter(prefix="/api/embeddings", tags=["embeddings"])
@@ -52,6 +53,13 @@ def index_document(document_id: str) -> EmbeddingBatchResult:
 
     if not embedding_chunks:
         store.delete_document(document_id)
+        bm25_retriever.refresh(
+            [
+                chunk
+                for chunk in bm25_retriever.active_chunks()
+                if chunk.document_id != document_id
+            ]
+        )
         return EmbeddingBatchResult(
             document_id=document_id,
             embedding_count=0,
@@ -64,6 +72,14 @@ def index_document(document_id: str) -> EmbeddingBatchResult:
         embedding_chunks,
         embeddings,
         document_id,
+    )
+    bm25_retriever.refresh(
+        [
+            chunk
+            for chunk in bm25_retriever.active_chunks()
+            if chunk.document_id != document_id
+        ]
+        + embedding_chunks
     )
     return EmbeddingBatchResult(
         document_id=document_id,
@@ -78,6 +94,13 @@ def remove_document_index(document_id: str) -> dict[str, str]:
     if pipeline.get_document(document_id) is None:
         raise HTTPException(status_code=404, detail="Document not found.")
     store.delete_document(document_id)
+    bm25_retriever.refresh(
+        [
+            chunk
+            for chunk in bm25_retriever.active_chunks()
+            if chunk.document_id != document_id
+        ]
+    )
     return {
         "document_id": document_id,
         "status": "removed",

@@ -1,0 +1,91 @@
+question_id,retrieval_strategy,retrieved_chunk_ids,reference_evidence,annotation_status
+DF-01,dense,"[""ing-2:0"", ""ing-2:1"", ""ing-1:0"", ""ing-3:1"", ""ing-2:2""]","[""ing-2:0""]",preliminary_unverified
+DF-02,dense,"[""ing-3:0"", ""ing-5:0"", ""ing-1:0"", ""ing-2:2"", ""ing-2:0""]","[""ing-3:0""]",preliminary_unverified
+DF-03,dense,"[""ing-4:0"", ""ing-4:1"", ""ing-1:0"", ""ing-2:1"", ""ing-4:2""]","[""ing-4:0""]",preliminary_unverified
+DF-04,dense,"[""emb-2:2"", ""emb-1:0"", ""emb-4:0"", ""emb-4:1"", ""emb-5:0""]","[""emb-1:0""]",preliminary_unverified
+DF-05,dense,"[""emb-2:0"", ""emb-1:0"", ""emb-3:1"", ""emb-4:0"", ""emb-2:1""]","[""emb-2:0""]",preliminary_unverified
+DF-06,dense,"[""emb-5:0"", ""emb-2:2"", ""emb-4:1"", ""emb-4:0"", ""emb-1:0""]","[""emb-5:0""]",preliminary_unverified
+DF-07,dense,"[""ret-1:0"", ""ret-2:0"", ""ret-5:0"", ""ret-1:1"", ""ret-6:1""]","[""ret-1:0""]",preliminary_unverified
+DF-08,dense,"[""ret-2:0"", ""ret-5:0"", ""ret-1:0"", ""ret-6:1"", ""ret-3:1""]","[""ret-2:0""]",preliminary_unverified
+PQ-01,dense,"[""ing-4:0"", ""ing-1:0"", ""ing-4:1"", ""ing-2:1"", ""ing-4:2""]","[""ing-4:0""]",preliminary_unverified
+PQ-02,dense,"[""ing-3:1"", ""ing-2:0"", ""ing-1:0"", ""ing-2:2"", ""ing-2:1""]","[""ing-2:0""]",preliminary_unverified
+PQ-03,dense,"[""ing-5:0"", ""ing-1:0"", ""ing-2:2"", ""ing-3:0"", ""ing-2:1""]","[""ing-5:0""]",preliminary_unverified
+PQ-04,dense,"[""ing-5:0"", ""ing-3:0"", ""ing-1:0"", ""ing-2:1"", ""ing-2:2""]","[""ing-3:0""]",preliminary_unverified
+PQ-05,dense,"[""emb-2:2"", ""emb-4:0"", ""emb-5:0"", ""emb-4:1"", ""emb-1:0""]","[""emb-1:0""]",preliminary_unverified
+PQ-06,dense,"[""emb-2:1"", ""emb-4:1"", ""emb-4:0"", ""emb-2:0"", ""emb-2:2""]","[""emb-2:0""]",preliminary_unverified
+PQ-07,dense,"[""emb-4:0"", ""emb-2:2"", ""emb-2:0"", ""emb-5:0"", ""emb-4:1""]","[""emb-4:0""]",preliminary_unverified
+PQ-08,dense,"[""emb-5:0"", ""emb-4:1"", ""emb-2:1"", ""emb-4:0"", ""emb-2:2""]","[""emb-5:0""]",preliminary_unverified
+TT-01,dense,"[""emb-3:0"", ""emb-3:1"", ""emb-2:0"", ""emb-1:0"", ""emb-4:0""]","[""emb-3:0""]",preliminary_unverified
+TT-02,dense,"[""ret-1:0"", ""ret-2:0"", ""ret-6:0"", ""ret-5:0"", ""ret-2:1""]","[""ret-1:0""]",preliminary_unverified
+TT-03,dense,"[""ret-3:0"", ""ret-3:1"", ""ret-4:0"", ""ret-6:1"", ""ret-6:0""]","[""ret-3:0""]",preliminary_unverified
+TT-04,dense,"[""ret-4:0"", ""ret-3:1"", ""ret-3:0"", ""ret-4:1"", ""ret-6:0""]","[""ret-3:0"", ""ret-4:0""]",preliminary_unverified
+TT-05,dense,"[""ret-4:1"", ""ret-2:1"", ""ret-5:1"", ""ret-3:1"", ""ret-4:0""]","[""ret-4:0""]",preliminary_unverified
+NU-01,dense,"[""emb-2:2"", ""emb-4:0"", ""emb-1:0"", ""emb-3:0"", ""emb-5:0""]","[""emb-1:0""]",preliminary_unverified
+NU-02,dense,"[""emb-4:0"", ""emb-3:0"", ""emb-2:0"", ""emb-4:1"", ""emb-3:1""]","[""emb-4:0""]",preliminary_unverified
+NU-03,dense,"[""emb-3:0"", ""emb-2:0"", ""emb-3:1"", ""emb-4:0"", ""emb-1:0""]","[""emb-3:0""]",preliminary_unverified
+NU-04,dense,"[""emb-2:0"", ""emb-1:0"", ""emb-4:0"", ""emb-4:2"", ""emb-3:1""]","[""emb-2:0""]",preliminary_unverified
+CQ-01,dense,"[""ing-4:0"", ""ing-4:1"", ""ing-1:0"", ""ing-2:1"", ""ing-3:1""]","[""ing-4:0""]",preliminary_unverified
+CQ-02,dense,"[""ing-2:0"", ""ing-2:1"", ""ing-1:0"", ""ing-5:0"", ""ing-3:0""]","[""ing-2:0"", ""ing-3:0""]",preliminary_unverified
+CQ-03,dense,"[""emb-2:1"", ""emb-2:0"", ""emb-4:0"", ""emb-2:2"", ""emb-3:0""]","[""emb-2:0""]",preliminary_unverified
+CQ-04,dense,"[""ret-2:0"", ""ret-5:0"", ""ret-1:0"", ""ret-2:1"", ""ret-5:1""]","[""ret-2:0"", ""ret-5:0""]",preliminary_unverified
+CQ-05,dense,"[""ret-6:1"", ""ret-3:1"", ""ret-5:0"", ""ret-1:0"", ""ret-3:0""]","[""ret-6:0""]",preliminary_unverified
+DF-01,bm25,"[""ing-2:0"", ""ing-2:2"", ""ing-2:1"", ""ing-3:1"", ""ing-1:0""]","[""ing-2:0""]",preliminary_unverified
+DF-02,bm25,"[""ing-3:0"", ""ing-2:1"", ""ing-5:0""]","[""ing-3:0""]",preliminary_unverified
+DF-03,bm25,"[""ing-4:0"", ""ing-4:1""]","[""ing-4:0""]",preliminary_unverified
+DF-04,bm25,"[""emb-1:0"", ""emb-4:0"", ""emb-4:1"", ""emb-2:1"", ""emb-2:0""]","[""emb-1:0""]",preliminary_unverified
+DF-05,bm25,"[""emb-2:0"", ""emb-4:2"", ""emb-1:0"", ""emb-3:1"", ""emb-4:1""]","[""emb-2:0""]",preliminary_unverified
+DF-06,bm25,"[""emb-4:1"", ""emb-1:0""]","[""emb-5:0""]",preliminary_unverified
+DF-07,bm25,"[""ret-1:0"", ""ret-3:0"", ""ret-4:0"", ""ret-5:0"", ""ret-2:0""]","[""ret-1:0""]",preliminary_unverified
+DF-08,bm25,"[""ret-2:0"", ""ret-4:0"", ""ret-1:0"", ""ret-5:0"", ""ret-6:1""]","[""ret-2:0""]",preliminary_unverified
+PQ-01,bm25,"[""ing-4:0"", ""ing-1:0"", ""ing-3:1"", ""ing-4:1""]","[""ing-4:0""]",preliminary_unverified
+PQ-02,bm25,"[""ing-2:0"", ""ing-3:1"", ""ing-4:0"", ""ing-2:2"", ""ing-2:1""]","[""ing-2:0""]",preliminary_unverified
+PQ-03,bm25,"[""ing-2:2"", ""ing-2:0"", ""ing-1:0"", ""ing-5:0""]","[""ing-5:0""]",preliminary_unverified
+PQ-04,bm25,"[""ing-3:0"", ""ing-2:2"", ""ing-4:1"", ""ing-3:1"", ""ing-2:0""]","[""ing-3:0""]",preliminary_unverified
+PQ-05,bm25,"[""emb-4:1"", ""emb-1:0"", ""emb-4:0"", ""emb-3:1"", ""emb-5:0""]","[""emb-1:0""]",preliminary_unverified
+PQ-06,bm25,"[""emb-2:1"", ""emb-3:0"", ""emb-4:0"", ""emb-4:1"", ""emb-1:0""]","[""emb-2:0""]",preliminary_unverified
+PQ-07,bm25,"[""emb-4:2"", ""emb-2:1"", ""emb-4:1"", ""emb-4:0"", ""emb-1:0""]","[""emb-4:0""]",preliminary_unverified
+PQ-08,bm25,"[""emb-2:0"", ""emb-3:1"", ""emb-1:0"", ""emb-5:0""]","[""emb-5:0""]",preliminary_unverified
+TT-01,bm25,"[""emb-3:0"", ""emb-3:1"", ""emb-2:0"", ""emb-1:0"", ""emb-4:0""]","[""emb-3:0""]",preliminary_unverified
+TT-02,bm25,[],"[""ret-1:0""]",preliminary_unverified
+TT-03,bm25,"[""ret-3:1"", ""ret-3:0"", ""ret-5:0"", ""ret-4:1"", ""ret-4:0""]","[""ret-3:0""]",preliminary_unverified
+TT-04,bm25,"[""ret-4:0"", ""ret-3:1"", ""ret-3:2"", ""ret-3:0""]","[""ret-3:0"", ""ret-4:0""]",preliminary_unverified
+TT-05,bm25,"[""ret-4:1""]","[""ret-4:0""]",preliminary_unverified
+NU-01,bm25,"[""emb-3:0"", ""emb-4:0""]","[""emb-1:0""]",preliminary_unverified
+NU-02,bm25,"[""emb-4:0"", ""emb-3:0"", ""emb-3:1"", ""emb-5:0""]","[""emb-4:0""]",preliminary_unverified
+NU-03,bm25,"[""emb-3:1"", ""emb-3:0"", ""emb-1:0"", ""emb-2:0"", ""emb-5:1""]","[""emb-3:0""]",preliminary_unverified
+NU-04,bm25,"[""emb-2:0"", ""emb-4:2"", ""emb-1:0"", ""emb-4:1"", ""emb-3:1""]","[""emb-2:0""]",preliminary_unverified
+CQ-01,bm25,"[""ing-4:1"", ""ing-1:1"", ""ing-4:0"", ""ing-5:0"", ""ing-1:0""]","[""ing-4:0""]",preliminary_unverified
+CQ-02,bm25,"[""ing-3:0"", ""ing-4:1""]","[""ing-2:0"", ""ing-3:0""]",preliminary_unverified
+CQ-03,bm25,"[""emb-2:1"", ""emb-2:0"", ""emb-3:0"", ""emb-4:0"", ""emb-3:1""]","[""emb-2:0""]",preliminary_unverified
+CQ-04,bm25,"[""ret-2:0"", ""ret-2:1"", ""ret-5:1"", ""ret-5:0"", ""ret-1:0""]","[""ret-2:0"", ""ret-5:0""]",preliminary_unverified
+CQ-05,bm25,"[""ret-6:1"", ""ret-6:2"", ""ret-3:1"", ""ret-5:0"", ""ret-3:2""]","[""ret-6:0""]",preliminary_unverified
+DF-01,hybrid,"[""ing-2:0"", ""ing-2:1"", ""ing-2:2"", ""ing-1:0"", ""ing-3:1""]","[""ing-2:0""]",preliminary_unverified
+DF-02,hybrid,"[""ing-3:0"", ""ing-5:0"", ""ing-2:1"", ""ing-1:0"", ""ing-2:2""]","[""ing-3:0""]",preliminary_unverified
+DF-03,hybrid,"[""ing-4:0"", ""ing-4:1"", ""ing-1:0"", ""ing-2:1"", ""ing-4:2""]","[""ing-4:0""]",preliminary_unverified
+DF-04,hybrid,"[""emb-1:0"", ""emb-4:0"", ""emb-4:1"", ""emb-2:1"", ""emb-3:0""]","[""emb-1:0""]",preliminary_unverified
+DF-05,hybrid,"[""emb-2:0"", ""emb-1:0"", ""emb-3:1"", ""emb-4:2"", ""emb-4:1""]","[""emb-2:0""]",preliminary_unverified
+DF-06,hybrid,"[""emb-4:1"", ""emb-1:0"", ""emb-5:0"", ""emb-2:2"", ""emb-4:0""]","[""emb-5:0""]",preliminary_unverified
+DF-07,hybrid,"[""ret-1:0"", ""ret-2:0"", ""ret-5:0"", ""ret-3:0"", ""ret-4:0""]","[""ret-1:0""]",preliminary_unverified
+DF-08,hybrid,"[""ret-2:0"", ""ret-5:0"", ""ret-1:0"", ""ret-6:1"", ""ret-4:0""]","[""ret-2:0""]",preliminary_unverified
+PQ-01,hybrid,"[""ing-4:0"", ""ing-1:0"", ""ing-4:1"", ""ing-3:1"", ""ing-2:1""]","[""ing-4:0""]",preliminary_unverified
+PQ-02,hybrid,"[""ing-2:0"", ""ing-3:1"", ""ing-2:2"", ""ing-1:0"", ""ing-2:1""]","[""ing-2:0""]",preliminary_unverified
+PQ-03,hybrid,"[""ing-2:2"", ""ing-5:0"", ""ing-1:0"", ""ing-2:0"", ""ing-3:0""]","[""ing-5:0""]",preliminary_unverified
+PQ-04,hybrid,"[""ing-3:0"", ""ing-5:0"", ""ing-2:2"", ""ing-4:1"", ""ing-2:0""]","[""ing-3:0""]",preliminary_unverified
+PQ-05,hybrid,"[""emb-4:1"", ""emb-4:0"", ""emb-1:0"", ""emb-5:0"", ""emb-2:1""]","[""emb-1:0""]",preliminary_unverified
+PQ-06,hybrid,"[""emb-2:1"", ""emb-4:1"", ""emb-4:0"", ""emb-3:0"", ""emb-2:0""]","[""emb-2:0""]",preliminary_unverified
+PQ-07,hybrid,"[""emb-4:0"", ""emb-4:2"", ""emb-4:1"", ""emb-2:1"", ""emb-2:0""]","[""emb-4:0""]",preliminary_unverified
+PQ-08,hybrid,"[""emb-5:0"", ""emb-2:0"", ""emb-1:0"", ""emb-3:1"", ""emb-4:1""]","[""emb-5:0""]",preliminary_unverified
+TT-01,hybrid,"[""emb-3:0"", ""emb-3:1"", ""emb-2:0"", ""emb-1:0"", ""emb-4:0""]","[""emb-3:0""]",preliminary_unverified
+TT-02,hybrid,"[""ret-1:0"", ""ret-2:0"", ""ret-6:0"", ""ret-5:0"", ""ret-2:1""]","[""ret-1:0""]",preliminary_unverified
+TT-03,hybrid,"[""ret-3:0"", ""ret-3:1"", ""ret-4:0"", ""ret-5:0"", ""ret-4:1""]","[""ret-3:0""]",preliminary_unverified
+TT-04,hybrid,"[""ret-4:0"", ""ret-3:1"", ""ret-3:0"", ""ret-3:2"", ""ret-4:1""]","[""ret-3:0"", ""ret-4:0""]",preliminary_unverified
+TT-05,hybrid,"[""ret-4:1"", ""ret-2:1"", ""ret-5:1"", ""ret-3:1"", ""ret-4:0""]","[""ret-4:0""]",preliminary_unverified
+NU-01,hybrid,"[""emb-4:0"", ""emb-3:0"", ""emb-2:2"", ""emb-1:0"", ""emb-5:0""]","[""emb-1:0""]",preliminary_unverified
+NU-02,hybrid,"[""emb-4:0"", ""emb-3:0"", ""emb-3:1"", ""emb-5:0"", ""emb-2:0""]","[""emb-4:0""]",preliminary_unverified
+NU-03,hybrid,"[""emb-3:0"", ""emb-3:1"", ""emb-2:0"", ""emb-1:0"", ""emb-4:0""]","[""emb-3:0""]",preliminary_unverified
+NU-04,hybrid,"[""emb-2:0"", ""emb-1:0"", ""emb-4:2"", ""emb-3:1"", ""emb-4:0""]","[""emb-2:0""]",preliminary_unverified
+CQ-01,hybrid,"[""ing-4:1"", ""ing-4:0"", ""ing-1:1"", ""ing-1:0"", ""ing-2:1""]","[""ing-4:0""]",preliminary_unverified
+CQ-02,hybrid,"[""ing-3:0"", ""ing-4:1"", ""ing-2:0"", ""ing-2:1"", ""ing-1:0""]","[""ing-2:0"", ""ing-3:0""]",preliminary_unverified
+CQ-03,hybrid,"[""emb-2:1"", ""emb-2:0"", ""emb-4:0"", ""emb-3:0"", ""emb-3:1""]","[""emb-2:0""]",preliminary_unverified
+CQ-04,hybrid,"[""ret-2:0"", ""ret-2:1"", ""ret-5:0"", ""ret-1:0"", ""ret-5:1""]","[""ret-2:0"", ""ret-5:0""]",preliminary_unverified
+CQ-05,hybrid,"[""ret-6:1"", ""ret-3:1"", ""ret-5:0"", ""ret-6:2"", ""ret-3:0""]","[""ret-6:0""]",preliminary_unverified

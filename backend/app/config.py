@@ -37,6 +37,15 @@ class Settings(BaseSettings):
     rag_top_k: int = Field(default=5, ge=1, le=100)
     rag_context_token_budget: int = Field(default=3000, gt=0)
     chat_history_max_turns: int = Field(default=5, ge=0)
+    dense_candidate_k: int = Field(default=20, ge=1, le=100)
+    sparse_candidate_k: int = Field(default=20, ge=1, le=100)
+    rrf_k: int = Field(default=60, ge=0)
+    fusion_top_k: int = Field(default=15, ge=1, le=100)
+    reranker_enabled: bool = True
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L6-v2"
+    reranker_candidate_k: int = Field(default=15, ge=1, le=100)
+    reranker_batch_size: int = Field(default=8, ge=1)
+    reranker_device: str = "cpu"
 
     @field_validator("supported_file_formats", mode="before")
     @classmethod

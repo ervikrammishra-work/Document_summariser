@@ -120,6 +120,42 @@ class QdrantStore:
         )
         return int(result.count)
 
+    def scroll_chunks(
+        self,
+        document_ids: list[str] | None = None,
+    ) -> list[DocumentChunk]:
+        query_filter = None
+        if document_ids:
+            from qdrant_client.models import MatchAny
+
+            query_filter = Filter(
+                must=[
+                    FieldCondition(
+                        key="document_id",
+                        match=MatchAny(any=list(dict.fromkeys(document_ids))),
+                    )
+                ]
+            )
+
+        chunks: list[DocumentChunk] = []
+        next_offset = None
+        while True:
+            response = self.client.scroll(
+                collection_name=self.collection_name,
+                scroll_filter=query_filter,
+                limit=256,
+                offset=next_offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            points, next_offset = response
+            for point in points:
+                if point.payload is not None:
+                    chunks.append(DocumentChunk.model_validate(point.payload))
+            if next_offset is None:
+                break
+        return chunks
+
     def reindex_document(
         self,
         chunks: list[DocumentChunk],
